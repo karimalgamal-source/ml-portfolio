@@ -1,0 +1,32 @@
+# Machine learning and data analysis
+
+Four Python notebooks from my work on regression, classification and data cleaning. Open a notebook to see the code, charts and results without running it.
+
+| Notebook | Approach | Result |
+| --- | --- | --- |
+| [FIFA 19 player value](fifa-player-value.ipynb) | Target encoding and second-degree polynomial regression | R² of 0.892 on 3,582 held-out players. The target is the in-game value. |
+| [Heart failure outcomes](heart-failure-outcomes.ipynb) | XGBoost with a stratified 80/20 split | The classifier identified 8 of 19 deaths in the test set. I excluded follow-up duration to avoid using information unavailable at baseline. |
+| [Bank customer churn](bank-churn.ipynb) | Class-weighted logistic regression | The model flagged 276 of 393 customers who left. Recall was 70% and precision was 38%. |
+| [Café sales](cafe-sales.ipynb) | Pandas data cleaning and revenue analysis | Coffee appeared in the most transactions. Salad generated the most revenue across the 9,064 retained transactions. |
+
+The heart failure notebook is an educational analysis of observed outcomes among patients who already had heart failure. Follow-up periods vary, and the sample is small. It has no clinical application.
+
+## Run locally
+
+I used Python 3.12. From the repository root, run the following commands in a virtual environment.
+
+~~~bash
+python -m pip install -r requirements.txt
+jupyter lab
+~~~
+
+Keep input files in a folder named `data` in the repository root. The notebooks also recognize a sibling data folder. Each notebook runs independently. Raw datasets and model files are excluded.
+
+| File | Input |
+| --- | --- |
+| fifa19.csv | Course extract of FIFA 19 with 17,955 rows, numeric Value and 40 player attributes including Name, Age, Nationality, Club and Position. |
+| heart_failure_clinical_records_dataset.csv | [UCI Heart Failure Clinical Records](https://doi.org/10.24432/C5Z89R), 2020, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Download and unzip the CSV. |
+| Churn_Modelling.csv | Course extract with 10,000 customers and the Exited label. Columns include RowNumber, CustomerId, Surname, CreditScore, Geography, Gender, Age, Tenure, NumOfProducts, HasCrCard, IsActiveMember and EstimatedSalary. |
+| dirty_cafe_sales.csv | 10,000 transactions with Transaction ID, Item, Quantity, Price Per Unit, Total Spent, Payment Method, Location and Transaction Date. |
+
+Exact results depend on the input files and row order. The course extracts are not included.
